@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elysium Plaza - Your Shopping Paradise</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.5;
+            color: #e9d0d0;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Hero Section with Background Image */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: auto;
+            min-height: 500px;
+            background: linear-gradient(rgba(192, 11, 11, 0.4), rgba(0, 0, 0, 0.4)),
+                        url('https://images.unsplash.com/photo-1563969102042-d120abd01ebd?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(93, 180, 10, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 50%, #ffa726 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo::before {
+            content: '🛍️';
+            font-size: 2rem;
+            position: absolute;
+            z-index: 1;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .mall-name {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 50%, #ffa726 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .mall-name::after {
+            content: '✨';
+            margin-left: 0.5rem;
+            font-size: 1.2rem;
+            display: inline-block;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .search-box {
+            position: relative;
+            width: 300px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #ff6b6b;
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        /* Navigation Menu */
+        .nav-menu {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 0.8rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-menu ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #ff0000;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: #a4c50f;
+            background: rgba(255, 0, 0, 0.1);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 80%;
+        }
+
+        /* Main Content Section */
+        .main-content {
+            padding: 2.5rem 2rem;
+            background: linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.92)),
+                        url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover fixed;
+            min-height: 100vh;
+        }
+
+        .content-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #fff;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 50%, #ffa726 100%);
+            border-radius: 2px;
+        }
+
+        /* Category Grid */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .category-image-wrapper {
+            width: 100%;
+            height: 250px;
+            background: #e8e8e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .category-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+            background: #e8e8e8;
+        }
+
+        .category-card:hover .category-image {
+            transform: scale(1.1);
+        }
+
+        .category-info {
+            padding: 1.5rem;
+        }
+
+        .category-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .explore-btn {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 50%, #ffa726 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .explore-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.5);
+        }
+
+        /* Popup Modal Styles */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .popup-overlay.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .popup-card {
+            background: white;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+            position: relative;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .popup-header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 50%, #ffa726 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .popup-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .popup-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .popup-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .popup-content {
+            padding: 2rem;
+        }
+
+        .popup-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            background: #e8e8e8;
+        }
+
+        .popup-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+
+        .popup-features {
+            margin-bottom: 1.5rem;
+        }
+
+        .popup-features h4 {
+            color: #333;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .popup-features ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .popup-features li {
+            padding: 0.5rem 0;
+            color: #666;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .popup-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+
+        .popup-info {
+            background: #f8f9fa;
+            padding: 1.2rem;
+            border-radius: 10px;
+            margin-top: 1.5rem;
+        }
+
+        .popup-info p {
+            margin: 0.5rem 0;
+            color: #666;
+        }
+
+        .popup-info strong {
+            color: #333;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 2.5rem 2rem 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            color: #fff;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            line-height: 2;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .logo-section {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .mall-name {
+                font-size: 1.5rem;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .nav-menu ul {
+                gap: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-section {
+                height: auto;
+                min-height: 350px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .mall-name {
+                font-size: 1.2rem;
+            }
+
+            .logo {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+
+            .nav-menu a {
+                font-size: 0.9rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section with Background -->
+    
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-section">
+                <div class="logo"></div>
+                <div class="mall-name">Elysium Plaza</div>
+            </div>
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" placeholder="Search shops, brands, products...">
+            </div>
+        </header>
+
+        <!-- Navigation Menu -->
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#men">Men</a></li>
+                <li><a href="#women">Women</a></li>
+                <li><a href="#kids">Kids</a></li>
+                <li><a href="#accessories">Accessories</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Main Content Section -->
+    <main class="main-content">
+        <div class="content-wrapper">
+            <h2 class="section-title">Explore Our Stores</h2>
+            
+            <div class="category-grid">
+                <!-- Men Shop -->
+                <div class="category-card">
+                    <div class="category-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                             alt="Men Shop" class="category-image">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-name">Men Shop</h3>
+                        <a href="#" class="explore-btn" data-popup="men-shop">Explore</a>
+                    </div>
+                </div>
+
+                <!-- Women Shop -->
+                <div class="category-card">
+                    <div class="category-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                             alt="Women Shop" class="category-image">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-name">Women Shop</h3>
+                        <a href="#" class="explore-btn" data-popup="women-shop">Explore</a>
+                    </div>
+                </div>
+
+                <!-- Kids Shop -->
+                <div class="category-card">
+                    <div class="category-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                             alt="Kids Shop" class="category-image">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-name">Kids Shop</h3>
+                        <a href="#" class="explore-btn" data-popup="kids-shop">Explore</a>
+                    </div>
+                </div>
+
+                <!-- Games -->
+                <div class="category-card">
+                    <div class="category-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                             alt="Games" class="category-image">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-name">Games</h3>
+                        <a href="#" class="explore-btn" data-popup="games">Explore</a>
+                    </div>
+                </div>
+
+                <!-- Toys -->
+                <div class="category-card">
+                    <div class="category-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                             alt="Toys" class="category-image">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-name">Toys</h3>
+                        <a href="#" class="explore-btn" data-popup="toys">Explore</a>
+                    </div>
+                </div>
+
+                <!-- Kitchen Things -->
+                <div class="category-card">
+                    <div class="category-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                             alt="Kitchen Things" class="category-image">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-name">Kitchen Things</h3>
+                        <a href="#" class="explore-btn" data-popup="kitchen">Explore</a>
+                    </div>
+                </div>
+
+                <!-- Jewellery -->
+                <div class="category-card">
+                    <div class="category-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                             alt="Jewellery" class="category-image">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-name">Jewellery</h3>
+                        <a href="#" class="explore-btn" data-popup="jewellery">Explore</a>
+                    </div>
+                </div>
+
+                <!-- Food Court -->
+                <div class="category-card">
+                    <div class="category-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                             alt="Food Court" class="category-image">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-name">Food Court</h3>
+                        <a href="#" class="explore-btn" data-popup="food-court">Explore</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>123 Mall Street</p>
+                <p>City, State 12345</p>
+                <p>Phone: +1 (555) 123-4567</p>
+            </div>
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>Elysium Plaza is your one-stop destination for shopping, dining, and entertainment. We offer a wide range of stores and services to meet all your needs.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Email</h3>
+                <p><a href="mailto:support@elysiumplaza.com">support@elysiumplaza.com</a></p>
+                <p>We're here to help!</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Elysium Plaza. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Popup Modal -->
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-card">
+            <div class="popup-header">
+                <h2 class="popup-title" id="popupTitle">Category Name</h2>
+                <button class="popup-close" id="popupClose">&times;</button>
+            </div>
+            <div class="popup-content" id="popupContent">
+                <!-- Content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Popup content data
+        const popupData = {
+            'men-shop': {
+                title: 'Men Shop',
+                image: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                description: 'Discover the latest trends in men\'s fashion at our exclusive Men Shop. From casual wear to formal attire, we offer a wide range of premium clothing brands and accessories to elevate your style.',
+                features: [
+                    'Premium branded shirts, t-shirts, and polos',
+                    'Designer suits and formal wear',
+                    'Casual jeans and trousers',
+                    'Footwear collection (sneakers, formal shoes)',
+                    'Accessories (watches, belts, wallets)',
+                    'Seasonal collections updated regularly'
+                ],
+                info: {
+                    'Location': 'Floor 1, Shop 101-105',
+                    'Opening Hours': '10:00 AM - 9:00 PM',
+                    'Contact': '+1 (555) 123-4567'
+                }
+            },
+            'women-shop': {
+                title: 'Women Shop',
+                image: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                description: 'Step into elegance at our Women Shop featuring the finest collection of women\'s apparel, accessories, and beauty products. From everyday casual wear to stunning evening dresses, find everything you need.',
+                features: [
+                    'Trendy dresses and gowns',
+                    'Designer handbags and purses',
+                    'Fashionable footwear collection',
+                    'Jewelry and accessories',
+                    'Beauty and skincare products',
+                    'Lingerie and intimate wear',
+                    'Seasonal fashion updates'
+                ],
+                info: {
+                    'Location': 'Floor 1, Shop 201-210',
+                    'Opening Hours': '10:00 AM - 9:00 PM',
+                    'Contact': '+1 (555) 123-4568'
+                }
+            },
+            'kids-shop': {
+                title: 'Kids Shop',
+                image: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                description: 'Make shopping fun for your little ones! Our Kids Shop offers adorable clothing, toys, and accessories for children of all ages. Safe, comfortable, and stylish options for your kids.',
+                features: [
+                    'Age-appropriate clothing (0-14 years)',
+                    'School uniforms and casual wear',
+                    'Interactive toys and games',
+                    'Educational books and learning materials',
+                    'Baby essentials and care products',
+                    'Kids footwear and accessories',
+                    'Birthday party supplies'
+                ],
+                info: {
+                    'Location': 'Floor 2, Shop 301-308',
+                    'Opening Hours': '10:00 AM - 8:00 PM',
+                    'Contact': '+1 (555) 123-4569'
+                }
+            },
+            'games': {
+                title: 'Gaming Zone',
+                image: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                description: 'Welcome to the ultimate gaming experience! Our Gaming Zone features the latest video games, gaming consoles, accessories, and an interactive gaming lounge for all gaming enthusiasts.',
+                features: [
+                    'Latest gaming consoles (PlayStation, Xbox, Nintendo)',
+                    'Gaming PCs and laptops',
+                    'Video games for all platforms',
+                    'Gaming accessories (controllers, headsets)',
+                    'Interactive gaming lounge',
+                    'Gaming tournaments and events',
+                    'Pre-owned games section'
+                ],
+                info: {
+                    'Location': 'Floor 2, Shop 401-405',
+                    'Opening Hours': '11:00 AM - 10:00 PM',
+                    'Contact': '+1 (555) 123-4570'
+                }
+            },
+            'toys': {
+                title: 'Toy Store',
+                image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                description: 'Bring joy to your children with our extensive collection of toys and games. From action figures to educational toys, building blocks to remote-controlled vehicles, we have something for every child.',
+                features: [
+                    'Action figures and dolls',
+                    'Building blocks and construction sets',
+                    'Board games and puzzles',
+                    'Remote-controlled vehicles',
+                    'Educational and STEM toys',
+                    'Outdoor play equipment',
+                    'Collectibles and limited editions'
+                ],
+                info: {
+                    'Location': 'Floor 2, Shop 310-315',
+                    'Opening Hours': '10:00 AM - 8:00 PM',
+                    'Contact': '+1 (555) 123-4571'
+                }
+            },
+            'kitchen': {
+                title: 'Kitchen Essentials',
+                image: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                description: 'Transform your kitchen into a chef\'s paradise with our premium kitchen appliances, cookware, and accessories. Quality products from trusted brands to enhance your culinary experience.',
+                features: [
+                    'Premium kitchen appliances',
+                    'Cookware and bakeware sets',
+                    'Kitchen utensils and tools',
+                    'Storage containers and organizers',
+                    'Coffee makers and blenders',
+                    'Cutlery and serving sets',
+                    'Kitchen decor and accessories'
+                ],
+                info: {
+                    'Location': 'Floor 3, Shop 501-508',
+                    'Opening Hours': '10:00 AM - 9:00 PM',
+                    'Contact': '+1 (555) 123-4572'
+                }
+            },
+            'jewellery': {
+                title: 'Jewellery Collection',
+                image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                description: 'Adorn yourself with elegance at our exclusive Jewellery Collection. Discover stunning pieces of gold, silver, diamonds, and precious gemstones crafted by skilled artisans.',
+                features: [
+                    'Diamond and gemstone jewelry',
+                    'Gold and silver collections',
+                    'Wedding and engagement rings',
+                    'Fashion jewelry and accessories',
+                    'Watches from luxury brands',
+                    'Custom jewelry design services',
+                    'Jewelry cleaning and repair'
+                ],
+                info: {
+                    'Location': 'Floor 1, Shop 150-155',
+                    'Opening Hours': '10:00 AM - 9:00 PM',
+                    'Contact': '+1 (555) 123-4573'
+                }
+            },
+            'food-court': {
+                title: 'Food Court',
+                image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                description: 'Satisfy your cravings at our diverse Food Court featuring international cuisines, fast food, desserts, and beverages. A perfect spot to relax and enjoy delicious meals with family and friends.',
+                features: [
+                    'International cuisine (Italian, Chinese, Mexican)',
+                    'Fast food chains and burgers',
+                    'Pizza and pasta corner',
+                    'Dessert and ice cream parlors',
+                    'Fresh juice and beverage bars',
+                    'Vegetarian and vegan options',
+                    'Kids-friendly menu available'
+                ],
+                info: {
+                    'Location': 'Floor 4, Central Area',
+                    'Opening Hours': '9:00 AM - 11:00 PM',
+                    'Contact': '+1 (555) 123-4574'
+                }
+            }
+        };
+
+        // Get popup elements
+        const popupOverlay = document.getElementById('popupOverlay');
+        const popupTitle = document.getElementById('popupTitle');
+        const popupContent = document.getElementById('popupContent');
+        const popupClose = document.getElementById('popupClose');
+        const exploreButtons = document.querySelectorAll('.explore-btn');
+
+        // Function to open popup
+        function openPopup(categoryId) {
+            const data = popupData[categoryId];
+            if (!data) return;
+
+            popupTitle.textContent = data.title;
+            
+            let featuresHtml = '';
+            if (data.features && data.features.length > 0) {
+                featuresHtml = '<div class="popup-features"><h4>What We Offer:</h4><ul>';
+                data.features.forEach(feature => {
+                    featuresHtml += `<li>${feature}</li>`;
+                });
+                featuresHtml += '</ul></div>';
+            }
+
+            let infoHtml = '';
+            if (data.info) {
+                infoHtml = '<div class="popup-info">';
+                for (const [key, value] of Object.entries(data.info)) {
+                    infoHtml += `<p><strong>${key}:</strong> ${value}</p>`;
+                }
+                infoHtml += '</div>';
+            }
+
+            popupContent.innerHTML = `
+                <img src="${data.image}" alt="${data.title}" class="popup-image">
+                <p class="popup-description">${data.description}</p>
+                ${featuresHtml}
+                ${infoHtml}
+            `;
+
+            popupOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Function to close popup
+        function closePopup() {
+            popupOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Add event listeners to explore buttons
+        exploreButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const categoryId = button.getAttribute('data-popup');
+                if (categoryId) {
+                    openPopup(categoryId);
+                }
+            });
+        });
+
+        // Close popup on close button click
+        popupClose.addEventListener('click', closePopup);
+
+        // Close popup on overlay click
+        popupOverlay.addEventListener('click', (e) => {
+            if (e.target === popupOverlay) {
+                closePopup();
+            }
+        });
+
+        // Close popup on ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && popupOverlay.classList.contains('active')) {
+                closePopup();
+            }
+        });
+    </script>
+</body>
+</html>
